@@ -41,7 +41,7 @@ CREATE TABLE `accounts` (
 
 LOCK TABLES `accounts` WRITE;
 /*!40000 ALTER TABLE `accounts` DISABLE KEYS */;
-INSERT INTO `accounts` VALUES (1,'Admin','admin@tuanvivu.com','admin','0909090909','ADMIN','active'),(2,'nguyen anh nam','nguyenanhtuank28@gmail.com','Anhtuan28112005#','0334523524','user','active'),(3,'Nguyen văn a','nguyenanhtuank11@gmail.com','Anhtuan28112005#','044454545','user','active'),(4,'Nguỹen van a','Nguyenanhtuan@gmail.com','$2a$10$/eRTrSjZ3IQIMe4HVCviJOb2ame.919Bc/OGaayiBuQ6AZQilvbsG','03345454','user','active');
+INSERT INTO `accounts` VALUES (1,'Admin','admin@STour.com','admin','0909090909','ADMIN','active'),(2,'nguyen anh nam','nguyenanhtuank28@gmail.com','Anhtuan28112005#','0334523524','user','active'),(3,'Nguyen văn a','nguyenanhtuank11@gmail.com','Anhtuan28112005#','044454545','user','active'),(4,'Nguỹen van a','Nguyenanhtuan@gmail.com','$2a$10$/eRTrSjZ3IQIMe4HVCviJOb2ame.919Bc/OGaayiBuQ6AZQilvbsG','03345454','user','active');
 /*!40000 ALTER TABLE `accounts` ENABLE KEYS */;
 UNLOCK TABLES;
 

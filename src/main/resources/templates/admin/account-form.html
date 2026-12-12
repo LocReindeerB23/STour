@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tài khoản - STour Admin</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+<div th:replace="~{admin/sidebar :: menu('accounts')}"></div>
+<main class="main-content">
+<div class="page-header"><h1 th:text="${account.id == null} ? 'Thêm tài khoản' : 'Sửa tài khoản'"></h1><a class="btn" th:href="@{/admin/accounts}">Quay lại</a></div>
+<div class="section-box narrow">
+<p class="error" th:if="${error}" th:text="${error}"></p>
+<form th:action="@{/admin/accounts/save}" method="post">
+    <input type="hidden" name="id" th:value="${account.id}">
+    <label>Họ tên <input name="fullName" th:value="${account.fullName}" required></label>
+    <label>Email <input type="email" name="email" th:value="${account.email}" required></label>
+    <label>Số điện thoại <input name="phone" th:value="${account.phone}"></label>
+    <label>Vai trò
+        <select name="role">
+            <option value="user" th:selected="${!#strings.equalsIgnoreCase(account.role, 'ADMIN')}">USER</option>
+            <option value="ADMIN" th:selected="${#strings.equalsIgnoreCase(account.role, 'ADMIN')}">ADMIN</option>
+        </select>
+    </label>
+    <label><span th:text="${account.id == null} ? 'Mật khẩu' : 'Mật khẩu mới (để trống nếu giữ nguyên)'"></span>
+        <input type="password" name="password" minlength="8" th:required="${account.id == null}" autocomplete="new-password"></label>
+    <button class="btn btn-primary">Lưu tài khoản</button>
+</form>
+</div>
+</main>
+</body>
+</html>

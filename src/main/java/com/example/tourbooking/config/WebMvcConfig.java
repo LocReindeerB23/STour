@@ -20,7 +20,7 @@ public class WebMvcConfig implements WebMvcConfigurer {
                 .addPathPatterns("/admin/**");
         
         registry.addInterceptor(userInterceptor)
-                .addPathPatterns("/my-bookings/**", "/orders/**");
+                .addPathPatterns("/my-bookings/**", "/orders/**", "/profile");
     }
 }
 

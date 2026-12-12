@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xuất file - STour Admin</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+<div th:replace="~{admin/sidebar :: menu('export')}"></div>
+<main class="main-content">
+<div class="page-header"><h1>Xuất file</h1></div>
+<div class="section-box narrow">
+<form th:action="@{/admin/export}" method="post" onsubmit="if(!this.querySelector('[name=sections]:checked')){alert('Chọn ít nhất một mục');return false}">
+    <fieldset><legend>Mục cần xuất</legend>
+        <label><input type="checkbox" name="sections" value="orders" checked> Đơn hàng</label>
+        <label><input type="checkbox" name="sections" value="tours"> Tour</label>
+        <label><input type="checkbox" name="sections" value="accounts"> Tài khoản</label>
+        <label><input type="checkbox" name="sections" value="revenue"> Doanh thu theo tour</label>
+    </fieldset>
+    <fieldset><legend>Định dạng</legend>
+        <label><input type="radio" name="format" value="xlsx" checked> Excel (.xlsx), mỗi mục một sheet</label>
+        <label><input type="radio" name="format" value="pdf"> PDF</label>
+        <label><input type="radio" name="format" value="csv"> CSV</label>
+    </fieldset>
+    <button class="btn btn-primary">Tải file</button>
+</form>
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<div xmlns:th="http://www.thymeleaf.org" th:fragment="menu(active)" class="sidebar">
+    <a href="/" class="sidebar-header">STour Admin</a>
+    <div class="sidebar-nav">
+        <a href="/admin" class="nav-item">📊 Dashboard</a>
+        <a href="/admin/orders" class="nav-item">📝 Quản lý Đơn hàng</a>
+        <a href="/admin/tours" class="nav-item">🏖️ Quản lý Tour</a>
+        <a href="/admin/accounts" class="nav-item" th:classappend="${active == 'accounts'} ? 'active'">👤 Quản lý Tài khoản</a>
+        <a href="/admin/export" class="nav-item" th:classappend="${active == 'export'} ? 'active'">📤 Xuất file</a>
+    </div>
+    <div class="sidebar-footer"><a href="/">← Quay lại Website</a></div>
+</div>

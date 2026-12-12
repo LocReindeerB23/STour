@@ -54,7 +54,7 @@ CREATE TABLE IF NOT EXISTS orders (
 
 -- Dữ liệu mẫu ban đầu (Giống với dữ liệu cũ)
 INSERT INTO accounts (full_name, email, password, phone, role, status)
-VALUES ('Admin', 'admin@tuanvivu.com', 'admin', '0909090909', 'ADMIN', 'active');
+VALUES ('Admin', 'admin@STour.com', 'admin', '0909090909', 'ADMIN', 'active');
 
 INSERT INTO tours (name, category, status, price_adult, price_children, stock_adult, stock_children, departure_date, destination, image_url, itinerary, included_services, excluded_services, cancellation_policy)
 VALUES 

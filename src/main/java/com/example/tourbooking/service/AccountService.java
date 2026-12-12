@@ -75,12 +75,19 @@ public class AccountService {
         if (accountOpt.isPresent()) {
             Account account = accountOpt.get();
             if (passwordEncoder.matches(password, account.getPassword())) {
-                return account;
+                return checkLocked(account);
             } else if (account.getPassword() != null && account.getPassword().equals(password)) {
-                return account;
+                return checkLocked(account);
             }
         }
         throw new IllegalArgumentException("Email hoặc mật khẩu không chính xác");
+    }
+
+    private Account checkLocked(Account account) {
+        if ("LOCKED".equals(account.getStatus())) {
+            throw new IllegalArgumentException("Tài khoản đã bị khoá");
+        }
+        return account;
     }
 
     public Account updateProfile(Long id, String fullName, String phone, String password) {

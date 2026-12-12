@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Tài khoản - STour Admin</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+<div th:replace="~{admin/sidebar :: menu('accounts')}"></div>
+<main class="main-content">
+<div class="page-header"><h1>Danh sách tài khoản</h1><a class="btn btn-primary" th:href="@{/admin/accounts/new}">+ Thêm tài khoản</a></div>
+<p class="error" th:if="${error}" th:text="${error}"></p>
+<div class="section-box">
+<table>
+    <tr><th>ID</th><th>Họ tên</th><th>Email</th><th>Vai trò</th><th>Trạng thái</th><th>Thao tác</th></tr>
+    <tr th:if="${accounts.isEmpty()}"><td colspan="6">Chưa có tài khoản nào</td></tr>
+    <tr th:each="a : ${accounts}">
+        <td th:text="${a.id}"></td><td th:text="${a.fullName}"></td><td th:text="${a.email}"></td><td th:text="${a.role}"></td>
+        <td th:text="${a.status == 'LOCKED'} ? 'Đã khoá' : 'Hoạt động'"></td>
+        <td class="actions">
+            <a class="btn" th:href="@{/admin/accounts/{id}(id=${a.id})}">Chi tiết</a>
+            <a class="btn" th:href="@{/admin/accounts/edit/{id}(id=${a.id})}">Sửa</a>
+            <form th:action="@{/admin/accounts/{id}/toggle-lock(id=${a.id})}" method="post" onsubmit="return confirm('Xác nhận đổi trạng thái tài khoản?')">
+                <button class="btn btn-danger" th:text="${a.status == 'LOCKED'} ? 'Mở khoá' : 'Khoá'"></button>
+            </form>
+        </td>
+    </tr>
+</table>
+</div>
+</main>
+</body>
+</html>

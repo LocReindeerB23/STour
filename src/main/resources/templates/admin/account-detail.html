@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết tài khoản - STour Admin</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+<div th:replace="~{admin/sidebar :: menu('accounts')}"></div>
+<main class="main-content">
+<div class="page-header"><h1 th:text="${account.fullName}"></h1><a class="btn" th:href="@{/admin/accounts}">Quay lại</a></div>
+<div class="section-box">
+    <p th:text="'Email: ' + ${account.email}"></p>
+    <p th:text="'Số điện thoại: ' + ${account.phone ?: 'Chưa có'}"></p>
+    <p th:text="'Vai trò: ' + ${account.role}"></p>
+    <p th:text="'Trạng thái: ' + (${account.status == 'LOCKED'} ? 'Đã khoá' : 'Hoạt động')"></p>
+</div>
+<div class="section-box">
+<h2>Lịch sử đặt tour</h2>
+<table>
+    <tr><th>Mã</th><th>Tour</th><th>Tổng tiền</th><th>Trạng thái</th></tr>
+    <tr th:if="${orders.isEmpty()}"><td colspan="4">Tài khoản này chưa đặt tour nào</td></tr>
+    <tr th:each="o : ${orders}">
+        <td th:text="${o.orderCode}"></td><td th:text="${o.tour?.name}"></td>
+        <td th:text="${o.total == null} ? '' : ${#numbers.formatDecimal(o.total, 0, 'COMMA', 0, 'POINT')} + ' ₫'"></td>
+        <td th:text="${o.status}"></td>
+    </tr>
+</table>
+</div>
+</main>
+</body>
+</html>

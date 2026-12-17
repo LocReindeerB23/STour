@@ -74,17 +74,17 @@ public class OrderController {
         }
 
         // BVA 2: Số vé không vượt quá stock (Sửa bug: từ >= thành >)
-        // if (orderDTO.getAdultTickets() > tour.getStockAdult()) {
-        //     model.addAttribute("error", "Số lượng vé người lớn yêu cầu vượt quá số chỗ trống.");
-        //     model.addAttribute("tour", tour);
-        //     return "order-form";
-        // }
+         if (orderDTO.getAdultTickets() > tour.getStockAdult()) {
+             model.addAttribute("error", "Số lượng vé người lớn yêu cầu vượt quá số chỗ trống.");
+             model.addAttribute("tour", tour);
+             return "order-form";
+         }
         
-        // if (orderDTO.getChildrenTickets() > tour.getStockChildren()) {
-        //     model.addAttribute("error", "Số lượng vé trẻ em yêu cầu vượt quá số chỗ trống.");
-        //     model.addAttribute("tour", tour);
-        //     return "order-form";
-        // }
+         if (orderDTO.getChildrenTickets() > tour.getStockChildren()) {
+             model.addAttribute("error", "Số lượng vé trẻ em yêu cầu vượt quá số chỗ trống.");
+             model.addAttribute("tour", tour);
+             return "order-form";
+         }
 
         if (orderDTO.getPromoCode() != null && !orderDTO.getPromoCode().trim().isEmpty()) {
             String code = orderDTO.getPromoCode().trim().toUpperCase();
